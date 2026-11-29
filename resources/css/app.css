@@ -1,0 +1,222 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * CampusCare AI: theme tokens (source: DESIGN.md)
+ *
+ * Colors are stored as space-separated RGB channels so Tailwind opacity modifiers
+ * work (e.g. `bg-surface-card/80`). Light is the default; dark mode applies when
+ * <html> has the `.dark` class (see the inline script in resources/views/app.blade.php).
+ */
+@layer base {
+    :root {
+        color-scheme: light;
+
+        /* Surfaces */
+        --color-surface: 248 249 255; /* #F8F9FF page canvas */
+        --color-surface-card: 255 255 255; /* #FFFFFF cards, modals, tables */
+        --color-surface-subtle: 248 250 252; /* #F8FAFC table header, row hover */
+        --color-surface-muted: 241 245 249; /* #F1F5F9 ghost hover, inset zones */
+        --color-surface-dim: 203 219 245; /* #CBDBF5 */
+        --color-surface-container-low: 239 244 255; /* #EFF4FF */
+        --color-surface-container: 229 238 255; /* #E5EEFF */
+        --color-surface-container-high: 220 233 255; /* #DCE9FF */
+        --color-surface-container-highest: 211 228 254; /* #D3E4FE */
+        --color-surface-inverse: 33 49 69; /* #213145 */
+
+        /* Borders */
+        --color-border: 226 232 240; /* #E2E8F0 */
+        --color-border-strong: 203 213 225; /* #CBD5E1 */
+        --color-border-variant: 199 196 216; /* #C7C4D8 */
+
+        /* Text */
+        --color-text: 15 23 42; /* #0F172A primary */
+        --color-text-secondary: 100 116 139; /* #64748B */
+        --color-text-muted: 148 163 184; /* #94A3B8 placeholders */
+        --color-text-inverse: 234 241 255; /* #EAF1FF */
+        --color-text-link: 67 56 202; /* #4338CA */
+
+        /* Status tints (badge background) and ink (badge text) */
+        --color-primary-tint: 238 242 255; /* #EEF2FF  Baru */
+        --color-primary-ink: 67 56 202; /* #4338CA */
+        --color-warning-tint: 254 243 199; /* #FEF3C7  Diproses */
+        --color-warning-ink: 180 83 9; /* #B45309 */
+        --color-success-tint: 236 253 245; /* #ECFDF5  Selesai */
+        --color-success-ink: 4 120 87; /* #047857 */
+        --color-error-tint: 254 242 242; /* #FEF2F2  Mendesak */
+        --color-error-ink: 185 28 28; /* #B91C1C */
+
+        /* Neutral (slate) ramp */
+        --color-neutral-50: 248 250 252;
+        --color-neutral-100: 241 245 249;
+        --color-neutral-200: 226 232 240;
+        --color-neutral-300: 203 213 225;
+        --color-neutral-400: 148 163 184;
+        --color-neutral-500: 100 116 139;
+        --color-neutral-600: 71 85 105;
+        --color-neutral-700: 51 65 85;
+        --color-neutral-800: 30 41 59;
+        --color-neutral-900: 15 23 42;
+    }
+
+    .dark {
+        color-scheme: dark;
+
+        /* Surfaces */
+        --color-surface: 11 18 32; /* #0B1220 */
+        --color-surface-card: 17 26 46; /* #111A2E */
+        --color-surface-subtle: 21 31 54; /* #151F36 */
+        --color-surface-muted: 30 41 68; /* #1E2944 */
+        --color-surface-dim: 8 13 24; /* #080D18 */
+        --color-surface-container-low: 17 26 46; /* #111A2E */
+        --color-surface-container: 22 33 58; /* #16213A */
+        --color-surface-container-high: 30 42 72; /* #1E2A48 */
+        --color-surface-container-highest: 39 53 88; /* #273558 */
+        --color-surface-inverse: 234 241 255; /* #EAF1FF */
+
+        /* Borders */
+        --color-border: 38 51 79; /* #26334F */
+        --color-border-strong: 55 70 104; /* #374668 */
+        --color-border-variant: 72 85 120; /* #485578 */
+
+        /* Text */
+        --color-text: 241 245 249; /* #F1F5F9 primary */
+        --color-text-secondary: 148 163 184; /* #94A3B8 */
+        --color-text-muted: 100 116 139; /* #64748B */
+        --color-text-inverse: 11 28 48; /* #0B1C30 */
+        --color-text-link: 165 180 252; /* #A5B4FC */
+
+        /* Status tints and ink */
+        --color-primary-tint: 30 27 75; /* #1E1B4B */
+        --color-primary-ink: 165 180 252; /* #A5B4FC */
+        --color-warning-tint: 69 26 3; /* #451A03 */
+        --color-warning-ink: 252 211 77; /* #FCD34D */
+        --color-success-tint: 2 44 34; /* #022C22 */
+        --color-success-ink: 110 231 183; /* #6EE7B7 */
+        --color-error-tint: 69 10 10; /* #450A0A */
+        --color-error-ink: 252 165 165; /* #FCA5A5 */
+
+        /* Neutral ramp (inverted so `neutral-50` is darkest) */
+        --color-neutral-50: 15 23 42;
+        --color-neutral-100: 30 41 59;
+        --color-neutral-200: 51 65 85;
+        --color-neutral-300: 71 85 105;
+        --color-neutral-400: 100 116 139;
+        --color-neutral-500: 148 163 184;
+        --color-neutral-600: 203 213 225;
+        --color-neutral-700: 226 232 240;
+        --color-neutral-800: 241 245 249;
+        --color-neutral-900: 248 250 252;
+    }
+
+    html {
+        font-family: theme('fontFamily.sans');
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        @apply bg-surface text-text text-body-md antialiased;
+    }
+
+    ::selection {
+        @apply bg-primary-200 text-primary-900;
+    }
+
+    .dark ::selection {
+        @apply bg-primary-700 text-white;
+    }
+
+    /* Form controls follow the theme (the forms plugin hardcodes white backgrounds). */
+    [type='text'],
+    [type='email'],
+    [type='url'],
+    [type='password'],
+    [type='number'],
+    [type='date'],
+    [type='datetime-local'],
+    [type='month'],
+    [type='search'],
+    [type='tel'],
+    [type='time'],
+    [type='week'],
+    [multiple],
+    textarea,
+    select {
+        @apply bg-surface-card text-text border-border rounded-input;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        @apply text-text-muted;
+        opacity: 1;
+    }
+
+    /* Keyboard focus ring: 2px offset ring in primary. */
+    :focus-visible {
+        outline: 2px solid #4F46E5;
+        outline-offset: 2px;
+    }
+
+    [type='checkbox'],
+    [type='radio'] {
+        @apply border-border-strong bg-surface-card text-primary;
+    }
+}
+
+@layer utilities {
+    /* Tabular numerals for ticket IDs, metrics, and timestamps (DESIGN.md typography rule). */
+    .tabular {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .font-serif-italic {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-weight: 500;
+    }
+
+    /* Gradasi Hero persis seperti referensi */
+    .hero-gradient {
+        background: linear-gradient(135deg, #dbe4ff 0%, #eef2ff 35%, #e2e8ff 70%, #ffffff 100%);
+        position: relative;
+    }
+
+    .hero-gradient::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+            -45deg,
+            rgba(255, 255, 255, 0.25),
+            rgba(255, 255, 255, 0.25) 60px,
+            transparent 60px,
+            transparent 120px
+        );
+        pointer-events: none;
+    }
+
+    .soft-card-shadow {
+        box-shadow: 0 10px 30px -10px rgba(49, 43, 130, 0.07), 0 0 1px 1px rgba(15, 23, 42, 0.05);
+    }
+
+    .dashboard-shadow {
+        box-shadow: 0 25px 60px -15px rgba(49, 43, 130, 0.16), 0 0 1px 1px rgba(49, 43, 130, 0.08);
+    }
+}
+
+/* Sembunyikan spinner bundar NProgress saat navigasi */
+#nprogress .spinner {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
